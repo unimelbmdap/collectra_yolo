@@ -25,7 +25,7 @@ dependencies = [
 
 [project.urls]
 repository = "https://github.com/unimelbmdap/collectra_yolo/"
-documentation = "https://unimelbmdap.github.io/collectra"
+documentation = "https://unimelbmdap.github.io/collectra_yolo"
 homepage = "https://github.com/unimelbmdap/collectra_yolo/"
 
 [dependency-groups]
@@ -34,6 +34,9 @@ dev = [
     "coverage>=5.5",
     "black>=21.10b0",
     "pre-commit>=2.15.0",
+    "Sphinx>=5.0.0",
+    "sphinx-rtd-theme>=1.0.0",
+    "sphinx-copybutton>=0.4.0",
 ]
 
 [tool.uv.sources]

@@ -4,7 +4,7 @@ ImageClassifierYOLO
 Uses an Ultralytics classification model to predict a class for an image or
 crop, returning a Link to that input.
 
-Install its optional dependencies with ``pip install "collectra[yolo]"``.
+Install it with ``pip install collectra_yolo``.
 
 .. code-block:: yaml
 
@@ -24,7 +24,7 @@ Commands
 --------
 
 * ``run INPUTS...``: classify inputs with the configured model and the
-  :doc:`shared run options <tasks/index>`.
+  `shared run options <https://unimelbmdap.github.io/collectra/tasks/index.html>`_.
 * ``train INPUTS...``: train from labelled result directories. Options include
   ``--model``, ``--imgsz``, ``--epochs``, ``--batch``, regularization,
   and augmentation.
