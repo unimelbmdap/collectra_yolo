@@ -7,6 +7,8 @@ authors = [
     {name = "Natalia Orel"},
     {name = "James Quang"},
 ]
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
 readme = "README.rst"
 keywords = ["deep learning", "yolo", "collectra"]
 # For classifiers see https://pypi.org/classifiers/
