@@ -1,37 +1,31 @@
-.. Collectra documentation master file, created by
-   sphinx-quickstart on Tue Mar 15 16:05:31 2022.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
+collectra_yolo
+==============
 
-Welcome to Collectra's documentation!
-===========================================================
+YOLO tasks for `Collectra <https://unimelbmdap.github.io/collectra>`_, built on
+`Ultralytics <https://www.ultralytics.com/>`_. This package adds object
+detection, image classification and segmentation with YOLO models to Collectra
+pipelines. It is a separate package because Ultralytics is licensed under
+AGPL-3.0.
 
-.. image:: static/img/collectra-banner.png
+Install it into the same environment as Collectra:
 
+.. code-block:: bash
 
-.. include:: ../README.rst
-   :start-after: start-badges
-   :end-before: end-badges
+    pip install git+https://github.com/unimelbmdap/collectra.git
+    pip install git+https://github.com/unimelbmdap/collectra_yolo.git
 
-Builds pipelines to extract data from collection images.
+The tasks keep the names they had inside Collectra, so a pipeline file written
+for Collectra runs the same once this package is installed. See the
+`Collectra documentation <https://unimelbmdap.github.io/collectra>`_ for
+everything else about pipelines.
 
 .. toctree::
-   :maxdepth: 3
-   :caption: Documentation
+   :maxdepth: 2
+   :caption: Tasks
 
-   quickstart
-   design_principles
-   tasks/index
-   artefacts/index
-   gui
-   api
-   cli
-   licensing
-   credits
+   tasks/object_detection_yolo
+   yolo_classifier
 
-Indices and tables
-==================
-
-* :ref:`genindex`
-* :ref:`modindex`
-* :ref:`search`
+Ultralytics is available under AGPL-3.0 or separately negotiated commercial
+terms. Check its `licence <https://www.ultralytics.com/license>`_ before you
+use this package, because the tasks here combine with it.

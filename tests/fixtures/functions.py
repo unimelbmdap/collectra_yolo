@@ -5,7 +5,9 @@ from pathlib import Path
 import pytest
 from rich import print
 
-from collectra import ImageCrop, ObjectDetectorYOLO
+from collectra import ImageCrop
+
+from collectra_yolo.tasks.object_detection import ObjectDetectorYOLO
 from collectra.utils import change_dir, error_msg
 
 

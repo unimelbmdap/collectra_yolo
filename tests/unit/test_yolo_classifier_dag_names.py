@@ -12,9 +12,11 @@ from types import ModuleType, SimpleNamespace
 import pytest
 from PIL import Image as PillowImage
 
-from collectra import Image, ImageClassifierYOLO, Link
-from collectra.tasks.image_classifier import yolo as yolo_module
-from collectra.tasks.image_classifier.yolo import class_folder_names
+from collectra import Image, Link
+
+from collectra_yolo.tasks.image_classifier import ImageClassifierYOLO
+from collectra_yolo.tasks import image_classifier as yolo_module
+from collectra_yolo.tasks.image_classifier import class_folder_names
 
 OUTPUTS = ["stamp", "label", "barcode"]
 

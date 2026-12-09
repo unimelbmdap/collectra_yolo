@@ -21,9 +21,11 @@ def test_core_and_help_without_yolo_dependencies():
         import cappa
         from PIL import Image as PILImage
         from collectra import (
-            Image, LineDetectorRLSA, ObjectDetectorYOLO, ImageClassifierYOLO,
+            Image, LineDetectorRLSA,
             ImageClassifierTorchvision, ObjectDetectorRFDETR,
         )
+        from collectra_yolo.tasks.object_detection import ObjectDetectorYOLO
+        from collectra_yolo.tasks.image_classifier import ImageClassifierYOLO
         from collectra.cli import invoke
 
         with tempfile.TemporaryDirectory() as folder:

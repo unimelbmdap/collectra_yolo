@@ -3,7 +3,9 @@ from types import ModuleType
 
 import pytest
 
-from collectra import ImageClassifierYOLO, ObjectDetectorYOLO
+from collectra_yolo.tasks.image_classifier import ImageClassifierYOLO
+
+from collectra_yolo.tasks.object_detection import ObjectDetectorYOLO
 
 
 @pytest.mark.parametrize(
@@ -11,11 +13,11 @@ from collectra import ImageClassifierYOLO, ObjectDetectorYOLO
     [
         (
             ObjectDetectorYOLO,
-            "collectra.tasks.object_detection.yolo.run_training_command",
+            "collectra_yolo.tasks.object_detection.run_training_command",
         ),
         (
             ImageClassifierYOLO,
-            "collectra.tasks.image_classifier.yolo.run_training_command",
+            "collectra_yolo.tasks.image_classifier.run_training_command",
         ),
     ],
 )
@@ -75,7 +77,7 @@ def test_classifier_train_forwards_regularization_options(monkeypatch):
         captured.update(kwargs)
 
     monkeypatch.setattr(
-        "collectra.tasks.image_classifier.yolo.run_training_command",
+        "collectra_yolo.tasks.image_classifier.run_training_command",
         fake_training_command,
     )
     task = ImageClassifierYOLO("classifier", model="stored-cls.pt")
@@ -188,7 +190,7 @@ def test_detector_train_forwards_yolo_options(monkeypatch):
         captured.update(kwargs)
 
     monkeypatch.setattr(
-        "collectra.tasks.object_detection.yolo.run_training_command",
+        "collectra_yolo.tasks.object_detection.run_training_command",
         fake_training_command,
     )
     task = ObjectDetectorYOLO("detector", model="stored.pt")
