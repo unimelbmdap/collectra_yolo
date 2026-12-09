@@ -26,6 +26,8 @@ everything else about pipelines.
    tasks/object_detection_yolo
    yolo_classifier
 
-Ultralytics is available under AGPL-3.0 or separately negotiated commercial
-terms. Check its `licence <https://www.ultralytics.com/license>`_ before you
-use this package, because the tasks here combine with it.
+collectra_yolo is licensed under the GNU Affero General Public License
+version 3 or later (AGPL-3.0-or-later), because it combines with Ultralytics,
+which is available under AGPL-3.0 or separately negotiated commercial terms.
+Check its `licence <https://www.ultralytics.com/license>`_ before you use this
+package. Collectra itself is licensed under Apache-2.0.
