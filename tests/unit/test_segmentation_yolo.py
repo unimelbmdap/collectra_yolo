@@ -8,8 +8,10 @@ import numpy as np
 import pytest
 from PIL import Image as PILImage
 
-from collectra import Image, ImageCrop, ImageSegmentation, ImageSegmenterYOLO
-from collectra.tasks.image_segmentation import yolo
+from collectra import Image, ImageCrop, ImageSegmentation
+
+from collectra_yolo.tasks.image_segmentation import ImageSegmenterYOLO
+from collectra_yolo.tasks import image_segmentation as yolo
 from collectra.tasks.image_segmentation.data import SegmentationSample, export_dataset
 
 
@@ -120,7 +122,7 @@ def test_device_mapping(device, count, expected):
 
 def test_bitmap_dataset_keeps_holes_islands_and_collates(sample, tmp_path):
     pytest.importorskip("ultralytics")
-    from collectra.tasks.image_segmentation.yolo_training import BitmapDataset
+    from collectra_yolo.tasks.segmentation_training import BitmapDataset
 
     directory = export_dataset(
         [sample], tmp_path / "dataset", prompts={"text_region": "text_region"}
@@ -199,7 +201,7 @@ def test_real_cpu_training_and_checkpoint_reload(
 ):
     torch = pytest.importorskip("torch")
     ultralytics = pytest.importorskip("ultralytics")
-    from collectra.tasks.image_segmentation.yolo_training import launch
+    from collectra_yolo.tasks.segmentation_training import launch
 
     other = deepcopy(sample)
     other.image.id = "other"

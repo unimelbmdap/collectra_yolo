@@ -5,8 +5,10 @@ import pytest
 import tifffile
 from PIL import Image as PILImage
 
-from collectra import Image, ImageClassifierYOLO, Link, Orientation
-from collectra.tasks.image_classifier.yolo import _classification_channels
+from collectra import Image, Link, Orientation
+
+from collectra_yolo.tasks.image_classifier import ImageClassifierYOLO
+from collectra_yolo.tasks.image_classifier import _classification_channels
 from collectra.types.images import read_tiff_channels
 
 
@@ -18,7 +20,7 @@ def write_tiff(path, pixels, axes="CYX"):
 
 @pytest.mark.parametrize("axes", ["CYX", "YXC", "SYX", "YXS"])
 def test_tiff_crop_export_and_loading(tmp_path, axes):
-    from collectra.tasks.image_classifier.yolo_multichannel import load_channels
+    from collectra_yolo.tasks.multichannel import load_channels
 
     pixels = np.arange(6 * 8 * 75, dtype=np.uint16).reshape(6, 8, 75)
     path = write_tiff(
@@ -46,7 +48,7 @@ def test_tiff_crop_export_and_loading(tmp_path, axes):
     "mode, count, custom", [("RGB", 3, False), ("RGBA", 4, True), ("L", 1, True)]
 )
 def test_ordinary_image_channels(tmp_path, mode, count, custom):
-    from collectra.tasks.image_classifier.yolo_multichannel import load_channels
+    from collectra_yolo.tasks.multichannel import load_channels
 
     path = tmp_path / "sample.png"
     PILImage.new(mode, (8, 8)).save(path)
@@ -81,7 +83,7 @@ def test_inconsistent_splits_fail_before_training(tmp_path, monkeypatch):
 def test_tensor_transforms_scaling_and_class_mapping(tmp_path):
     import torch
     from ultralytics.cfg import get_cfg
-    from collectra.tasks.image_classifier.yolo_multichannel import (
+    from collectra_yolo.tasks.multichannel import (
         MultichannelClassificationDataset,
         load_channels,
     )
@@ -117,7 +119,7 @@ def test_train_validate_reload_and_infer(tmp_path, monkeypatch, channels, suffix
     import torch
     from ultralytics import YOLO
     from ultralytics.utils import callbacks, checks
-    from collectra.tasks.image_classifier.yolo_multichannel import (
+    from collectra_yolo.tasks.multichannel import (
         MultichannelClassificationTrainer,
     )
 
@@ -215,7 +217,7 @@ def test_pretrained_transfer_uses_dataset_channels():
     import torch
     from ultralytics.cfg import get_cfg
     from ultralytics.nn.tasks import ClassificationModel
-    from collectra.tasks.image_classifier.yolo_multichannel import (
+    from collectra_yolo.tasks.multichannel import (
         MultichannelClassificationTrainer,
     )
 

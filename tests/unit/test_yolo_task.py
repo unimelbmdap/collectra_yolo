@@ -4,7 +4,9 @@ from types import ModuleType, SimpleNamespace
 
 import pytest
 
-from collectra import ImageCrop, ObjectDetectorYOLO
+from collectra import ImageCrop
+
+from collectra_yolo.tasks.object_detection import ObjectDetectorYOLO
 from collectra.cli import invoke
 
 

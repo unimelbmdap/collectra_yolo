@@ -23,10 +23,13 @@ from collectra.utils import change_dir
 
 from collectra.logger import get_logger
 from collectra.utils import threading_locked
-from ..machine_learning.training import print_distribution_table, run_training_command
-from ..machine_learning.yolo import YOLOTask, get_yolo_class
-from ..metadata import Requirement, TaskCategory
-from .training import prepare_classification_inputs
+from collectra.tasks.machine_learning.training import (
+    print_distribution_table,
+    run_training_command,
+)
+from collectra_yolo.tasks.base import YOLOTask, get_yolo_class
+from collectra.tasks.metadata import Requirement, TaskCategory
+from collectra.tasks.image_classifier.training import prepare_classification_inputs
 
 if TYPE_CHECKING:
     from ultralytics.engine.results import Results
@@ -170,7 +173,7 @@ label_type_classifier:
             or image.get_path().suffix.lower() in {".tif", ".tiff"}
             or image_channel_count(image.get_path()) != 3
         ):
-            from .yolo_multichannel import classify_multichannel
+            from collectra_yolo.tasks.multichannel import classify_multichannel
 
             index, names = classify_multichannel(self.model, image)
         else:
@@ -401,7 +404,9 @@ label_type_classifier:
             kwargs["log"] += f"_fold_{fold_count}"
         params = self._prepare_params(**kwargs)
         if tensor_loader:
-            from .yolo_multichannel import MultichannelClassificationTrainer
+            from collectra_yolo.tasks.multichannel import (
+                MultichannelClassificationTrainer,
+            )
 
             params["trainer"] = MultichannelClassificationTrainer
         with (
@@ -504,7 +509,9 @@ label_type_classifier:
                 }:
                     import numpy as np
                     import tifffile
-                    from .torchvision import _target_tiff_pixels
+                    from collectra.tasks.image_classifier.torchvision import (
+                        _target_tiff_pixels,
+                    )
 
                     pixels = _target_tiff_pixels(target)
                     tifffile.imwrite(

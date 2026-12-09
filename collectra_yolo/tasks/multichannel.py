@@ -19,8 +19,11 @@ from ultralytics.nn.tasks import yaml_model_load
 from ultralytics.utils import LOGGER
 
 from collectra.types.images import open_oriented, read_tiff_channels
-from .torchvision import _target_tiff_pixels, _tiff_tensor
-from .yolo import _classification_channels
+from collectra.tasks.image_classifier.torchvision import (
+    _target_tiff_pixels,
+    _tiff_tensor,
+)
+from collectra_yolo.tasks.image_classifier import _classification_channels
 
 
 def load_channels(path):

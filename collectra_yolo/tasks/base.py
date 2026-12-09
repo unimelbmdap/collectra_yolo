@@ -9,9 +9,9 @@ from typing import TYPE_CHECKING
 
 from pydantic import Field
 
-from ...logger import get_logger
-from ..base import Task
-from ..metadata import ModelSetting
+from collectra.logger import get_logger
+from collectra.tasks.base import Task
+from collectra.tasks.metadata import ModelSetting
 
 if TYPE_CHECKING:
     from ultralytics.models import YOLO
@@ -29,7 +29,7 @@ def get_yolo_class():
         if error.name != "ultralytics":
             raise
         raise ImportError(
-            'YOLO tasks require optional dependencies. Install with: '
+            "YOLO tasks require optional dependencies. Install with: "
             'pip install "collectra[yolo]"'
         ) from error
     return YOLO
@@ -109,7 +109,7 @@ class YOLOTask(Task):
             self.model = YOLO(Path(self.model))
         config = getattr(getattr(self.model, "model", None), "yaml", None)
         if isinstance(config, dict) and "feature_fusion" in config:
-            from ..object_detection.yolo_feature_fusion import enable_feature_fusion
+            from collectra_yolo.tasks.feature_fusion import enable_feature_fusion
 
             enable_feature_fusion(self.model)
         if not isinstance(self.model, YOLO):

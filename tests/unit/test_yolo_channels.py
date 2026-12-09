@@ -9,7 +9,9 @@ import tifffile
 import yaml
 from PIL import Image as PILImage
 
-from collectra import Image, ObjectDetectorYOLO
+from collectra import Image
+
+from collectra_yolo.tasks.object_detection import ObjectDetectorYOLO
 from collectra.types.images import image_channel_count
 
 
@@ -124,7 +126,7 @@ def test_tif_extensions_and_distribution_are_not_double_counted(tmp_path, monkey
     val = tiff(tmp_path, "val.tiff", (9, 11))
     distribution = Mock()
     monkeypatch.setattr(
-        "collectra.tasks.object_detection.yolo.print_distribution_table", distribution
+        "collectra_yolo.tasks.object_detection.print_distribution_table", distribution
     )
     ObjectDetectorYOLO("detector")._check_distribution(
         tmp_path, {"classes": ["Palynomorph"], "train": [train], "val": [val]}

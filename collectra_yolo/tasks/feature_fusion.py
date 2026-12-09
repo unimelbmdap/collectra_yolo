@@ -353,6 +353,7 @@ def expand_yolo_feature_fusion(
     save_adapted_model(yolo, output_model)
     return yolo
 
+
 def validate_saved_model(path: Path, expected_views: int) -> None:
     yolo = load_adapted_model(path)
     model = yolo.model.eval()

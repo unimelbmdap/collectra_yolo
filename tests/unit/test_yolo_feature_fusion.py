@@ -12,8 +12,9 @@ import tifffile
 pytest.importorskip("ultralytics")
 from ultralytics import YOLO
 from ultralytics.nn.tasks import DetectionModel
-from collectra import Image, ObjectDetectorYOLO
-from collectra.tasks.object_detection.yolo_feature_fusion import (
+from collectra import Image
+from collectra_yolo.tasks.object_detection import ObjectDetectorYOLO
+from collectra_yolo.tasks.feature_fusion import (
     FeatureFusionDetectionModel,
     FeatureFusionDetectionTrainer,
     FeatureFusionYOLO,
@@ -102,7 +103,7 @@ def test_checkpoint_command_reload_in_fresh_process(rgb_yolo, tmp_path):
     source = tmp_path / "rgb.pt"
     rgb_yolo.save(source)
     path = tmp_path / "fusion.pt"
-    from collectra import ObjectDetectorYOLO
+    from collectra_yolo.tasks.object_detection import ObjectDetectorYOLO
     from collectra.cli import invoke
 
     invoke(
@@ -124,7 +125,7 @@ def test_checkpoint_command_reload_in_fresh_process(rgb_yolo, tmp_path):
     assert loaded.model.model[0].conv.in_channels == 3
     assert loaded.model.yaml["feature_fusion"]["reference_view"] == 1
     code = """import sys, torch
-from collectra.tasks.object_detection.yolo_feature_fusion import load_adapted_model
+from collectra_yolo.tasks.feature_fusion import load_adapted_model
 model = load_adapted_model(sys.argv[1]).model.eval()
 torch.set_num_threads(1)
 with torch.no_grad():

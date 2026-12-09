@@ -3,8 +3,8 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-from ..commons.files import CollectraFile
-from .base import Converter
+from collectra.commons.files import CollectraFile
+from collectra.converters.base import Converter
 
 
 class YOLOConfig(BaseModel):

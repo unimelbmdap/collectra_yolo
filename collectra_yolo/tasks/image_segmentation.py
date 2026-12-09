@@ -24,10 +24,13 @@ from collectra.tasks.metadata import Requirement, TaskCategory
 from collectra.types.images import Image, ImageSegmentation
 from collectra.utils import threading_locked
 
-from .data import SegmentationTrainingData, mask_to_source
+from collectra.tasks.image_segmentation.data import (
+    SegmentationTrainingData,
+    mask_to_source,
+)
 
 
-from collectra.tasks.machine_learning.yolo import get_yolo_class
+from collectra_yolo.tasks.base import get_yolo_class
 
 
 def yolo_device(device, num_gpus=1):
@@ -104,7 +107,7 @@ specimen_outliner:
 
     def resolved_device(self) -> str:
         """The device given, or else the best one this machine has."""
-        from .rfdetr import _auto_device
+        from collectra.tasks.image_segmentation.rfdetr import _auto_device
 
         return self.device or _auto_device()
 

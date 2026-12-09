@@ -5,7 +5,9 @@ import pytest
 import tifffile
 import yaml
 
-from collectra import Image, ObjectDetectorYOLO
+from collectra import Image
+
+from collectra_yolo.tasks.object_detection import ObjectDetectorYOLO
 from collectra.types.images import Orientation
 
 

@@ -11,9 +11,9 @@ from pydantic import Field
 from cappa import Arg
 
 from collectra.cli import command
-from .adaptation_commands import YOLOAdaptationCommands
-from ..metadata import Requirement
-from .base import (
+from collectra_yolo.tasks.adaptation_commands import YOLOAdaptationCommands
+from collectra.tasks.metadata import Requirement
+from collectra.tasks.object_detection.base import (
     Batch,
     Epochs,
     LearningRate,
@@ -34,12 +34,12 @@ from collectra.types.texts import Text
 from collectra.utils import change_dir
 
 from collectra.utils import threading_locked
-from ..machine_learning.training import (
+from collectra.tasks.machine_learning.training import (
     prepare_object_detection_inputs,
     print_distribution_table,
     run_training_command,
 )
-from ..machine_learning.yolo import YOLOTask, get_yolo_class
+from collectra_yolo.tasks.base import YOLOTask, get_yolo_class
 
 if TYPE_CHECKING:
     from ultralytics.engine.results import Results
