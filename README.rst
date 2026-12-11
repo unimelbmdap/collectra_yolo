@@ -22,12 +22,12 @@ Collectra reports that the task is not found.
 Installation
 ------------
 
-Install it into the same environment as Collectra:
+Install both packages together:
 
 .. code-block:: bash
 
-    pip install git+https://github.com/unimelbmdap/collectra.git
-    pip install git+https://github.com/unimelbmdap/collectra_yolo.git
+    pip install "collectra[ml] @ git+https://github.com/unimelbmdap/collectra.git" \
+        "collectra_yolo @ git+https://github.com/unimelbmdap/collectra_yolo.git"
 
 Collectra finds the tasks on its own.
 

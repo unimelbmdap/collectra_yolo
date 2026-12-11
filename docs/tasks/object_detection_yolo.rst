@@ -2,7 +2,7 @@ ObjectDetectorYOLO
 ===================
 
 Uses Ultralytics YOLO weights to detect objects and return labelled image crops.
-Install it with ``pip install collectra_yolo``.
+Install it with the :doc:`install steps <../index>` for ``collectra_yolo``.
 For example, configure a detector trained to identify specimen labels:
 
 .. code-block:: yaml

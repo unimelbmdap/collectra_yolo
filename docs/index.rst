@@ -7,12 +7,12 @@ detection, image classification and segmentation with YOLO models to Collectra
 pipelines. It is a separate package because Ultralytics is licensed under
 AGPL-3.0.
 
-Install it into the same environment as Collectra:
+Install both packages together:
 
 .. code-block:: bash
 
-    pip install git+https://github.com/unimelbmdap/collectra.git
-    pip install git+https://github.com/unimelbmdap/collectra_yolo.git
+    pip install "collectra[ml] @ git+https://github.com/unimelbmdap/collectra.git" \
+        "collectra_yolo @ git+https://github.com/unimelbmdap/collectra_yolo.git"
 
 The tasks keep the names they had inside Collectra, so a pipeline file written
 for Collectra runs the same once this package is installed. See the

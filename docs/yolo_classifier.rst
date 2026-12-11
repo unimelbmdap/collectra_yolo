@@ -4,7 +4,7 @@ ImageClassifierYOLO
 Uses an Ultralytics classification model to predict a class for an image or
 crop, returning a Link to that input.
 
-Install it with ``pip install collectra_yolo``.
+Install it with the :doc:`install steps <index>` for ``collectra_yolo``.
 
 .. code-block:: yaml
 
