@@ -52,8 +52,12 @@ testpaths = [
 ]
 
 [build-system]
-requires = ["poetry-core>=2.2.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.11.6,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "collectra_yolo"
+module-root = ""
 
 # The tasks this package adds to Collectra, found by collectra.registry. Each
 # name is the type a pipeline file gives the task. They keep the names they had
@@ -64,8 +68,3 @@ build-backend = "poetry.core.masonry.api"
 "collectra.ImageSegmentationYOLO" = "collectra_yolo.tasks.image_segmentation:ImageSegmenterYOLO"
 "collectra.ObjectDetectorYOLO" = "collectra_yolo.tasks.object_detection:ObjectDetectorYOLO"
 "collectra.ObjectDetectionYOLO" = "collectra_yolo.tasks.object_detection:ObjectDetectorYOLO"
-
-[tool.poetry]
-packages = [
-    { include = "collectra_yolo" },
-]
