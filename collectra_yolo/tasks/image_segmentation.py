@@ -365,7 +365,7 @@ specimen_outliner:
                 sys.executable,
                 "-u",
                 "-c",
-                "from collectra.tasks.image_segmentation.yolo_training import launch; import sys; launch(sys.argv[1])",
+                "from collectra_yolo.tasks.segmentation_training import launch; import sys; launch(sys.argv[1])",
                 str(config_path),
             ],
             check=True,
