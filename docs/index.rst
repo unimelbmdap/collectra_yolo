@@ -27,8 +27,8 @@ everything else about pipelines.
    yolo_classifier
 
 collectra_yolo is released under the AGPL-3.0-or-later licence. It uses
-Ultralytics, which is also AGPL-3.0, or available under a paid commercial
-licence from Ultralytics. Check `their terms
+Ultralytics, which is also AGPL-3.0, or available under a paid Ultralytics
+Enterprise License. Check `their terms
 <https://www.ultralytics.com/license>`_ before you use it.
 
 Collectra is released under Apache-2.0, and parts of this package were copied

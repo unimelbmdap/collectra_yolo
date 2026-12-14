@@ -47,8 +47,8 @@ Tasks
      - ``collectra.ImageSegmentationYOLO``
 
 They keep the names they had inside Collectra, so a pipeline file written for
-Collectra runs the same once this package is installed. If it is not installed,
-Collectra reports that the task is not found.
+Collectra runs the same once this package is installed. Without it, a pipeline
+that uses these tasks cannot be loaded.
 
 Installation
 ------------
@@ -99,8 +99,8 @@ Licensing
 ---------
 
 collectra_yolo is released under the AGPL-3.0-or-later licence. It uses
-Ultralytics, which is also AGPL-3.0, or available under a paid commercial
-licence from Ultralytics. Check `their terms
+Ultralytics, which is also AGPL-3.0, or available under a paid Ultralytics
+Enterprise License. Check `their terms
 <https://www.ultralytics.com/license>`_ before you use it.
 
 Collectra is released under Apache-2.0, and parts of this package were copied
