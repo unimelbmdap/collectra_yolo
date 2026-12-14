@@ -62,9 +62,9 @@ in ``[0,1]``. Dataset YAML must declare ``channels: 3*num_views``; Collectra
 prepares this automatically from image headers.
 
 From Python, use ``load_adapted_model`` and ``save_adapted_model`` from
-``collectra.tasks.object_detection.yolo_feature_fusion``. Native ``.pt`` files
-contain importable custom model classes, so this Collectra installation is
-required when loading them. Use the helper or Collectra for training; ordinary
+``collectra_yolo.tasks.feature_fusion``. Native ``.pt`` files contain
+importable custom model classes, so collectra_yolo is required when loading
+them. Use the helper or Collectra for training; ordinary
 Ultralytics reconstruction is deliberately rejected to prevent loss of fusion
 weights. The implementation supports standard RGB YOLO detection backbones
 starting with ``Conv``; YOLOv8, YOLO11 and YOLO26 graphs are tested. It currently
