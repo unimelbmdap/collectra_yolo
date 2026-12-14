@@ -1,5 +1,5 @@
 [run]
-source = collectra
+source = collectra_yolo
 
 [report]
 precision = 2
