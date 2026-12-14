@@ -190,7 +190,9 @@ def test_collectra_tiff_inference_and_fusion_channel_check(
 
     monkeypatch.setattr(DetectionPredictor, "preprocess", capture)
     task = ObjectDetectorYOLO("fusion", model=path)
-    assert isinstance(task.run(Image(name="views", data=image_path), resolution=64), list)
+    assert isinstance(
+        task.run(Image(name="views", data=image_path), resolution=64), list
+    )
     assert isinstance(task.model, FeatureFusionYOLO)
     assert observed == [torch.Size([1, 6, 64, 64])]
     gray = tmp_path / "gray.tif"
