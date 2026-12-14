@@ -5,7 +5,7 @@
 
 project = "collectra_yolo"
 copyright = "2026, Melbourne Data Analytics Platform"
-author = "Robert Turnbull"
+author = "Robert Turnbull, Natalia Orel, James Quang"
 release = "0.1.0"
 
 
