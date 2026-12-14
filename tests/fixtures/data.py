@@ -69,17 +69,3 @@ def pipeline(root_data_path) -> dict:
         config: dict = yaml.safe_load(f)
     config["pipeline_path"] = pipeline_path.parent
     return config
-
-
-@pytest.fixture
-def task_data(classes) -> tuple[str, dict]:
-    task_name = "label_detector"
-    return task_name, {
-        f"{task_name}": {
-            "type": "collectra.ObjectDetectorYOLO",
-            "model": "yolo11n.pt",
-            "input": "specimen_sheet",
-            "epochs": 1,
-            "output": classes,
-        }
-    }

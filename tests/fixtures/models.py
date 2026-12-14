@@ -41,13 +41,3 @@ class MockYOLOType(MagicMock):
             results_instance.masks = None  # No masks for this mock
             results_instance.keypoints = None  # No keypoints for this mock
             return results_instance
-
-
-@pytest.fixture
-def initalised_yolo_model(classes):
-    with patch(
-        "collectra_yolo.tasks.object_detection.YOLO", new=MockYOLOType
-    ) as yolo_mock:
-        yolo_mock_client = MagicMock()
-        yolo_mock.return_value = yolo_mock_client
-        yield yolo_mock, yolo_mock_client
