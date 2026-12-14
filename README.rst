@@ -1,6 +1,24 @@
 collectra_yolo
 ==============
 
+.. start-badges
+
+|testing badge| |docs badge| |black badge| |license badge|
+
+.. |testing badge| image:: https://github.com/unimelbmdap/collectra_yolo/actions/workflows/testing.yml/badge.svg
+    :target: https://github.com/unimelbmdap/collectra_yolo/actions
+
+.. |docs badge| image:: https://github.com/unimelbmdap/collectra_yolo/actions/workflows/docs.yml/badge.svg
+    :target: https://unimelbmdap.github.io/collectra_yolo
+
+.. |black badge| image:: https://img.shields.io/badge/code%20style-black-000000.svg
+    :target: https://github.com/psf/black
+
+.. |license badge| image:: https://img.shields.io/badge/licence-AGPL--3.0--or--later-blue.svg
+    :target: https://www.gnu.org/licenses/agpl-3.0.html
+
+.. end-badges
+
 YOLO tasks for `Collectra <https://github.com/unimelbmdap/collectra>`_, built on
 `Ultralytics <https://www.ultralytics.com/>`_.
 
@@ -11,9 +29,22 @@ because Ultralytics is licensed under AGPL-3.0, and Collectra is not.
 Tasks
 -----
 
-- ``collectra.ObjectDetectorYOLO`` (also ``collectra.ObjectDetectionYOLO``)
-- ``collectra.ImageClassifierYOLO``
-- ``collectra.ImageSegmenterYOLO`` (also ``collectra.ImageSegmentationYOLO``)
+.. list-table::
+   :header-rows: 1
+   :widths: 35 40 25
+
+   * - Task
+     - What it does
+     - Also known as
+   * - ``collectra.ObjectDetectorYOLO``
+     - Finds regions of an image, such as labels
+     - ``collectra.ObjectDetectionYOLO``
+   * - ``collectra.ImageClassifierYOLO``
+     - Sorts images into classes, such as kinds of label
+     -
+   * - ``collectra.ImageSegmenterYOLO``
+     - Outlines each object of a kind, such as each specimen
+     - ``collectra.ImageSegmentationYOLO``
 
 They keep the names they had inside Collectra, so a pipeline file written for
 Collectra runs the same once this package is installed. If it is not installed,
@@ -30,6 +61,39 @@ Install both packages together:
         "collectra_yolo @ git+https://github.com/unimelbmdap/collectra_yolo.git"
 
 Collectra finds the tasks on its own.
+
+Usage
+-----
+
+Use a task as you would any other Collectra task. In a pipeline file:
+
+.. code-block:: yaml
+
+    detect_labels:
+      type: collectra.ObjectDetectorYOLO
+      model: models/labels.pt
+      input: image
+      output: [label]
+
+Then run or train it from the command line:
+
+.. code-block:: bash
+
+    collectra --pipeline pipeline.yaml task detect_labels run images --output results
+    collectra --pipeline pipeline.yaml task detect_labels train training-data --epochs 20
+
+The `documentation <https://unimelbmdap.github.io/collectra_yolo>`_ describes the
+settings and commands of each task.
+
+Development
+-----------
+
+.. code-block:: bash
+
+    git clone https://github.com/unimelbmdap/collectra_yolo.git
+    cd collectra_yolo
+    uv sync --group dev
+    uv run pytest
 
 Licensing
 ---------
