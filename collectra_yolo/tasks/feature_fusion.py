@@ -8,6 +8,7 @@ YAML instead of silently throwing away attention weights.
 
 from __future__ import annotations
 
+import sys
 from copy import deepcopy
 from pathlib import Path
 
@@ -19,6 +20,11 @@ from ultralytics.nn.tasks import DetectionModel
 
 FORMAT_VERSION = 1
 RGB_CONV_TAG = "CollectraFeatureFusionRGBConv"
+
+# Checkpoints saved before the split name collectra's module for the classes here.
+sys.modules.setdefault(
+    "collectra.tasks.object_detection.yolo_feature_fusion", sys.modules[__name__]
+)
 
 
 class ViewAttention(nn.Module):
