@@ -47,8 +47,8 @@ Tasks
      - ``collectra.ImageSegmentationYOLO``
 
 They keep the names they had inside Collectra, so a pipeline file written for
-Collectra runs the same once this package is installed. Without it, a pipeline
-that uses these tasks cannot be loaded.
+Collectra runs the same once this package is installed. Without it, Collectra
+cannot run a pipeline that uses them.
 
 Installation
 ------------
