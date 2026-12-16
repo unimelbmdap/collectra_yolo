@@ -23,7 +23,14 @@ dependencies = [
     "collectra[ml]",
     "ultralytics (>=8.4.160)",
     "drawyolo (>=0.1.3)",
+    "pytz (>=2025.2)",
+    "pyyaml (>=6.0.3)",
+    "rich (>=14.2.0)",
+    "typer (>=0.21.1)",
 ]
+
+[project.scripts]
+collectra_yolo = "collectra_yolo.cli:app"
 
 [project.urls]
 repository = "https://github.com/unimelbmdap/collectra_yolo/"
