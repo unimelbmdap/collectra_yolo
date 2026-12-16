@@ -85,6 +85,22 @@ Then run or train it from the command line:
 The `documentation <https://unimelbmdap.github.io/collectra_yolo>`_ describes the
 settings and commands of each task.
 
+Datasets in the YOLO format
+---------------------------
+
+The ``collectra_yolo`` command has two commands for a dataset in the YOLO
+format, with a config file that lists the images and class names:
+
+.. code-block:: bash
+
+    collectra_yolo convert --config dataset.yaml --format arb --output converted
+    collectra_yolo cluster --config dataset.yaml --image-folder converted/images --format arb
+
+``convert`` writes a Collectra results folder for each image, with the boxes
+from its label file. ``--format`` is the extension of those folders. ``cluster``
+counts the objects of each class in a folder of results. It counts the files that
+are not for validation, or, with ``--validation``, the files that are.
+
 Development
 -----------
 
