@@ -99,8 +99,40 @@ def test_convert_reports_a_missing_config_file(tmp_path):
             str(tmp_path / "out"),
         ],
     )
+    assert result.exit_code == 1
     assert "does not exist" in result.output
     assert not (tmp_path / "out").exists()
+
+
+def test_convert_fails_with_an_exit_code_when_a_label_is_missing(tmp_path):
+    (tmp_path / "images").mkdir()
+    (tmp_path / "images" / "a.jpg").write_bytes(b"x")
+    (tmp_path / "train.txt").write_text("images/a.jpg\n")
+    config = tmp_path / "config.yaml"
+    config.write_text(yaml.dump({"train": "train.txt", "names": ["cat"]}))
+    result = runner.invoke(
+        app, ["convert", "-c", str(config), "-f", "coll", "-o", str(tmp_path / "out")]
+    )
+    assert result.exit_code == 1
+    assert "Mismatch" in result.output
+    assert "Traceback" not in result.output
+
+
+def test_convert_finds_labels_when_a_parent_folder_is_called_images(tmp_path):
+    root = tmp_path / "images" / "set"
+    (root / "images").mkdir(parents=True)
+    (root / "labels").mkdir()
+    (root / "images" / "images_1.jpg").write_bytes(b"x")
+    (root / "labels" / "images_1.txt").write_text("0 0.1 0.1 0.1 0.1\n")
+    (root / "train.txt").write_text("images/images_1.jpg\n")
+    config = root / "config.yaml"
+    config.write_text(yaml.dump({"train": "train.txt", "names": ["cat"]}))
+    output = tmp_path / "out"
+    result = runner.invoke(
+        app, ["convert", "-c", str(config), "-f", "coll", "-o", str(output)]
+    )
+    assert result.exit_code == 0, result.output
+    assert (output / "images" / "images_1.coll" / "results.yaml").is_file()
 
 
 def make_results(folder, name, validation, **labels):
@@ -175,5 +207,23 @@ def test_cluster_stops_when_the_config_file_is_missing(tmp_path):
             "coll",
         ],
     )
-    assert result.exit_code != 0
-    assert isinstance(result.exception, FileNotFoundError)
+    assert result.exit_code == 1
+    assert "does not exist" in result.output
+
+
+def test_cluster_counts_a_class_that_is_not_in_the_config(tmp_path):
+    results = tmp_path / "results"
+    make_results(results, "a.coll", False, fox={"type": "t"})
+    result = runner.invoke(
+        app,
+        [
+            "cluster",
+            "-c",
+            str(cluster_config(tmp_path)),
+            "-i",
+            str(results),
+            "-f",
+            "coll",
+        ],
+    )
+    assert "Total count for class 'fox': 1" in result.output

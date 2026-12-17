@@ -2,7 +2,6 @@
 
 import re
 import shutil
-import traceback
 from datetime import datetime
 from pathlib import Path
 from typing import Annotated
@@ -45,9 +44,11 @@ def get_files(config: dict) -> list[dict[str, str]]:
 def get_label_paths(config: dict, files: list[dict[str, str]]) -> list[Path]:
     label_paths = []
     for file in files:
-        file_str = re.sub(r"\.(jpg|png)$", ".txt", str(file["path"]))
-        file_str = file_str.replace("images", "labels")
-        label_path = Path(file_str)
+        label_path = Path(re.sub(r"\.(jpg|png)$", ".txt", str(file["path"])))
+        folders = list(label_path.parent.parts)
+        if "images" in folders:
+            folders[len(folders) - 1 - folders[::-1].index("images")] = "labels"
+        label_path = Path(*folders, label_path.name)
         if label_path.exists():
             label_paths.append(label_path)
         else:
@@ -128,7 +129,7 @@ def convert(
     format: Annotated[
         str,
         tp.Option(
-            "--format", "-f", help="File format, only 'yolo' is supported currently"
+            "--format", "-f", help="Extension of the results folders, such as 'arb'"
         ),
     ],
     output_dir: Annotated[
@@ -152,8 +153,8 @@ def convert(
             config["parent_dir"] = yolo_config.parent
             convert_files(config)
     except Exception as e:
-        traceback.print_exc()
         print(f"Error: {e}")
+        raise tp.Exit(1) from e
 
 
 @app.command()
@@ -171,31 +172,20 @@ def cluster(
 ):
     yolo_config = Path(yolo_config)
     if not yolo_config.exists():
-        raise FileNotFoundError(
-            f"YOLO configuration file '{yolo_config}' does not exist."
-        )
+        print(f"Error: YOLO configuration file '{yolo_config}' does not exist.")
+        raise tp.Exit(1)
 
     with open(yolo_config, "r") as file:
         config = yaml.safe_load(file)
 
     class_counts = {name: 0 for name in config.get("names", [])}
-    num_training_files = 0
-    num_validation_files = 0
     for image in image_folder.glob(f"*.{format}"):
-        results_yaml_path = ""
-        if image.is_dir():
-            results_yaml_path = image / "results.yaml"
-        elif image.is_file():
-            results_yaml_path = image / "results.yaml"
-        with open(results_yaml_path, "r") as file:
+        with open(image / "results.yaml", "r") as file:
             results_yaml = yaml.safe_load(file)
 
         validation = results_yaml["collectra_results_metadata"]["validation"]
         if validation != is_file_for_validation:
-            num_training_files += 1
             continue
-
-        num_validation_files += 1
 
         for key in results_yaml:
             if key not in ["collectra_results_metadata", "specimen_sheet"]:
