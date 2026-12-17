@@ -165,7 +165,12 @@ def cluster(
     image_folder: Annotated[
         Path, tp.Option("--image-folder", "-i", help="Path to image folder")
     ],
-    format: Annotated[str, tp.Option("--format", "-f", help="File format")],
+    format: Annotated[
+        str,
+        tp.Option(
+            "--format", "-f", help="Extension of the results folders, such as 'arb'"
+        ),
+    ],
     is_file_for_validation: Annotated[
         bool, tp.Option("--validation", "-v", help="Is file for validation")
     ] = False,

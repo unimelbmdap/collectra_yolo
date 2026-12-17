@@ -227,3 +227,18 @@ def test_cluster_counts_a_class_that_is_not_in_the_config(tmp_path):
         ],
     )
     assert "Total count for class 'fox': 1" in result.output
+
+
+def test_convert_swaps_only_the_last_images_folder(tmp_path):
+    (tmp_path / "images" / "images").mkdir(parents=True)
+    (tmp_path / "images" / "labels").mkdir()
+    (tmp_path / "images" / "images" / "a.jpg").write_bytes(b"x")
+    (tmp_path / "images" / "labels" / "a.txt").write_text("0 0.1 0.1 0.1 0.1\n")
+    (tmp_path / "train.txt").write_text("images/images/a.jpg\n")
+    config = tmp_path / "config.yaml"
+    config.write_text(yaml.dump({"train": "train.txt", "names": ["cat"]}))
+    result = runner.invoke(
+        app, ["convert", "-c", str(config), "-f", "coll", "-o", str(tmp_path / "out")]
+    )
+    assert result.exit_code == 0, result.output
+    assert (tmp_path / "out" / "images" / "a.coll" / "results.yaml").is_file()

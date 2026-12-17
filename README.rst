@@ -97,7 +97,8 @@ format, with a config file that lists the images and class names:
     collectra_yolo cluster --config dataset.yaml --image-folder converted/images --format arb
 
 ``convert`` writes a Collectra results folder for each image, with the boxes
-from its label file. ``--format`` is the extension of those folders. ``cluster``
+from its label file. It finds the label file by swapping the last ``images``
+folder in the image's path for ``labels``. ``--format`` is the extension of those folders. ``cluster``
 counts the objects of each class in a folder of results. It counts the files that
 are not for validation, or, with ``--validation``, the files that are.
 
