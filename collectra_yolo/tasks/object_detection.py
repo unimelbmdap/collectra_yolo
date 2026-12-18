@@ -89,12 +89,12 @@ class ObjectDetectorYOLO(YOLOAdaptationCommands, YOLOTask, ObjectDetector):
     """
 
     requires = (
-        Requirement.install("collectra[yolo]"),
+        Requirement.install("collectra_yolo"),
         *ObjectDetector.requires[1:],
     )
     example = """\
 label_detector:
-  type: collectra.ObjectDetectorYOLO
+  type: collectra_yolo.ObjectDetectorYOLO
   model: label_detector.pt
   input: specimen_sheet
   output:
@@ -780,8 +780,8 @@ label_detector:
             if error.name != "drawyolo":
                 raise
             raise ImportError(
-                "YOLO previews require drawyolo. Install with: "
-                'pip install "collectra[yolo]"'
+                "YOLO previews require drawyolo, which collectra_yolo depends on. "
+                "Install it with: pip install drawyolo"
             ) from error
 
         preview_dir = log / "preview"

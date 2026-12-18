@@ -9,7 +9,7 @@ Install it with the :doc:`install steps <index>` for ``collectra_yolo``.
 .. code-block:: yaml
 
     classify:
-      type: collectra.ImageClassifierYOLO
+      type: collectra_yolo.ImageClassifierYOLO
       model: models/specimens-cls.pt
       input: image
       output: [Pollen, Spore]
@@ -17,7 +17,7 @@ Install it with the :doc:`install steps <index>` for ``collectra_yolo``.
 Settings
 --------
 
-.. collectra-task:: collectra.ImageClassifierYOLO
+.. collectra-task:: collectra_yolo.ImageClassifierYOLO
    :no-description:
 
 Commands

@@ -29,8 +29,8 @@ def get_yolo_class():
         if error.name != "ultralytics":
             raise
         raise ImportError(
-            "YOLO tasks require optional dependencies. Install with: "
-            'pip install "collectra[yolo]"'
+            "YOLO tasks require ultralytics, which collectra_yolo depends on. "
+            "Install it with: pip install ultralytics"
         ) from error
     return YOLO
 

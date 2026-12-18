@@ -35,20 +35,21 @@ Tasks
 
    * - Task
      - What it does
-     - Also known as
-   * - ``collectra.ObjectDetectorYOLO``
+     - Former names
+   * - ``collectra_yolo.ObjectDetectorYOLO``
      - Finds regions of an image, such as labels
-     - ``collectra.ObjectDetectionYOLO``
-   * - ``collectra.ImageClassifierYOLO``
+     - ``collectra.ObjectDetectorYOLO``, ``collectra.ObjectDetectionYOLO``
+   * - ``collectra_yolo.ImageClassifierYOLO``
      - Sorts images into classes, such as kinds of label
-     -
-   * - ``collectra.ImageSegmenterYOLO``
+     - ``collectra.ImageClassifierYOLO``
+   * - ``collectra_yolo.ImageSegmenterYOLO``
      - Outlines each object of a kind, such as each specimen
-     - ``collectra.ImageSegmentationYOLO``
+     - ``collectra.ImageSegmenterYOLO``, ``collectra.ImageSegmentationYOLO``
 
-They keep the names they had inside Collectra, so a pipeline file written for
-Collectra runs the same once this package is installed. Without it, Collectra
-cannot run a pipeline that uses them.
+The tasks used to be part of Collectra. A pipeline file that still gives a former
+name, such as ``collectra.ObjectDetectorYOLO``, runs the same once this package is
+installed. Without it, Collectra cannot run a pipeline that uses them, and says
+how to install it.
 
 Installation
 ------------
@@ -70,7 +71,7 @@ Use a task as you would any other Collectra task. In a pipeline file:
 .. code-block:: yaml
 
     detect_labels:
-      type: collectra.ObjectDetectorYOLO
+      type: collectra_yolo.ObjectDetectorYOLO
       model: models/labels.pt
       input: image
       output: [label]
@@ -79,8 +80,8 @@ Then run or train it from the command line:
 
 .. code-block:: bash
 
-    collectra --pipeline pipeline.yaml task detect_labels run images --output results
-    collectra --pipeline pipeline.yaml task detect_labels train training-data --epochs 20
+    collectra --pipeline pipeline.yaml detect_labels run images --output results
+    collectra --pipeline pipeline.yaml detect_labels train training-data --epochs 20
 
 The `documentation <https://unimelbmdap.github.io/collectra_yolo>`_ describes the
 settings and commands of each task.
@@ -111,6 +112,17 @@ Development
     cd collectra_yolo
     uv sync --group dev
     uv run pytest
+
+``uv sync`` installs Collectra from its repository's ``main`` branch, as
+``pyproject.toml`` says. To work on both packages at once, install this one into
+your Collectra environment without its dependencies, so it does not replace your
+copy of Collectra:
+
+.. code-block:: bash
+
+    cd collectra
+    uv pip install --no-deps -e ../collectra_yolo
+    uv pip install ultralytics drawyolo
 
 Licensing
 ---------

@@ -57,7 +57,7 @@ class ImageSegmenterYOLO(SegmentationTrainingData, Task):
 
     category = TaskCategory.FIND_REGIONS
     requires = (
-        Requirement.install("collectra[yolo]"),
+        Requirement.install("collectra_yolo"),
         Requirement.trained_model(
             "train one in Collectra from images with the objects outlined, "
             "using the task's train command"
@@ -66,7 +66,7 @@ class ImageSegmenterYOLO(SegmentationTrainingData, Task):
     )
     example = """\
 specimen_outliner:
-  type: collectra.ImageSegmenterYOLO
+  type: collectra_yolo.ImageSegmenterYOLO
   model: specimen_outliner.pt
   input: specimen_sheet
   output: specimen

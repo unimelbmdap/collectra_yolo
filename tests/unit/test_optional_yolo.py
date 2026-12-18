@@ -44,13 +44,13 @@ def test_core_and_help_without_yolo_dependencies():
                     try:
                         operation()
                     except ImportError as error:
-                        assert 'collectra[yolo]' in str(error)
+                        assert 'pip install ultralytics' in str(error)
                     else:
                         raise AssertionError('Expected optional dependency error')
             try:
                 ObjectDetectorYOLO('detector')._preview_assets(Path(folder), [])
             except ImportError as error:
-                assert 'collectra[yolo]' in str(error)
+                assert 'pip install drawyolo' in str(error)
             else:
                 raise AssertionError('Expected drawyolo dependency error')
         assert 'ultralytics' not in sys.modules

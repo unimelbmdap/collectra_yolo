@@ -8,7 +8,7 @@ For example, configure a detector trained to identify specimen labels:
 .. code-block:: yaml
 
     detect_labels:
-      type: collectra.ObjectDetectorYOLO
+      type: collectra_yolo.ObjectDetectorYOLO
       model: models/labels.pt
       input: image
       output: [label]
@@ -18,7 +18,7 @@ Replace the checkpoint path and output labels with those for your model.
 Settings
 --------
 
-.. collectra-task:: collectra.ObjectDetectorYOLO
+.. collectra-task:: collectra_yolo.ObjectDetectorYOLO
    :no-description:
 
 Commands

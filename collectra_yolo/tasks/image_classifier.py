@@ -96,7 +96,7 @@ class ImageClassifierYOLO(YOLOTask):
 
     category = TaskCategory.CLASSIFY
     requires = (
-        Requirement.install("collectra[yolo]"),
+        Requirement.install("collectra_yolo"),
         Requirement.trained_model(
             "train one in Collectra from images sorted by class, "
             "using the task's train command"
@@ -105,7 +105,7 @@ class ImageClassifierYOLO(YOLOTask):
     )
     example = """\
 label_type_classifier:
-  type: collectra.ImageClassifierYOLO
+  type: collectra_yolo.ImageClassifierYOLO
   model: label_type_classifier.pt
   input: label
   output:

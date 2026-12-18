@@ -70,8 +70,8 @@ module-root = ""
 # name is the type a pipeline file gives the task. They keep the names they had
 # when they were part of Collectra, so existing pipelines run unchanged.
 [project.entry-points."collectra.tasks"]
-"collectra.ImageClassifierYOLO" = "collectra_yolo.tasks.image_classifier:ImageClassifierYOLO"
-"collectra.ImageSegmenterYOLO" = "collectra_yolo.tasks.image_segmentation:ImageSegmenterYOLO"
-"collectra.ImageSegmentationYOLO" = "collectra_yolo.tasks.image_segmentation:ImageSegmenterYOLO"
-"collectra.ObjectDetectorYOLO" = "collectra_yolo.tasks.object_detection:ObjectDetectorYOLO"
-"collectra.ObjectDetectionYOLO" = "collectra_yolo.tasks.object_detection:ObjectDetectorYOLO"
+# Pipelines that give a task's former name, such as collectra.ObjectDetectorYOLO,
+# find it here too: Collectra maps the names the tasks had in it to these.
+"collectra_yolo.ImageClassifierYOLO" = "collectra_yolo.tasks.image_classifier:ImageClassifierYOLO"
+"collectra_yolo.ImageSegmenterYOLO" = "collectra_yolo.tasks.image_segmentation:ImageSegmenterYOLO"
+"collectra_yolo.ObjectDetectorYOLO" = "collectra_yolo.tasks.object_detection:ObjectDetectorYOLO"
