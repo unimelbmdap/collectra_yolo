@@ -20,7 +20,7 @@ classifiers = [
 
 requires-python = ">=3.11,!=3.14.1,<3.16"
 dependencies = [
-    "collectra[ml]",
+    "collectra[ml] (>=0.1.1)",
     "ultralytics (>=8.4.160)",
     "drawyolo (>=0.1.3)",
     "pytz (>=2025.2)",
@@ -49,7 +49,7 @@ dev = [
 ]
 
 [tool.uv.sources]
-# The release on PyPI is behind, so develop against the repository.
+# Develop against Collectra's main branch; a release uses the one on PyPI.
 collectra = { git = "https://github.com/unimelbmdap/collectra.git" }
 
 [tool.pytest.ini_options]

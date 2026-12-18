@@ -3,7 +3,10 @@ collectra_yolo
 
 .. start-badges
 
-|testing badge| |docs badge| |black badge| |license badge|
+|pypi badge| |testing badge| |docs badge| |black badge| |license badge|
+
+.. |pypi badge| image:: https://img.shields.io/pypi/v/collectra_yolo?color=blue
+    :target: https://pypi.org/project/collectra_yolo/
 
 .. |testing badge| image:: https://github.com/unimelbmdap/collectra_yolo/actions/workflows/testing.yml/badge.svg
     :target: https://github.com/unimelbmdap/collectra_yolo/actions
@@ -54,12 +57,11 @@ how to install it.
 Installation
 ------------
 
-Install both packages together:
+Install it from PyPI. This also installs Collectra with its ML extra:
 
 .. code-block:: bash
 
-    pip install "collectra[ml] @ git+https://github.com/unimelbmdap/collectra.git" \
-        "collectra_yolo @ git+https://github.com/unimelbmdap/collectra_yolo.git"
+    pip install collectra_yolo
 
 Collectra finds the tasks on its own.
 
